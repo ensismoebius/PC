@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elastic Ball</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000000;
+            height: 100vh;
+            cursor: crosshair;
+            background-image: url(./ceu.jpg);
+            background-size: cover;
+        }
+        .bola {
+            width: 40px;
+            height: 40px;
+            background-color: #000000;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 10px 20px rgba(0, 238, 255, 0.723);
+        }
+    </style>
+</head>
+<body>
+    <div class="bola" id="bola"></div>
+
+    <script>
+        const ball = document.getElementById('bola');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ballX = window.innerWidth / 2;
+        let ballY = window.innerHeight / 2;
+
+        const ease = 0.005; 
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            ballX += (mouseX - ballX) * ease;
+            ballY += (mouseY - ballY) * ease;
+
+            ball.style.left = `${ballX}px`;
+            ball.style.top = `${ballY}px`;
+        }
+
+        setInterval(animate, 10);
+    </script>
+</body>
+</html>
